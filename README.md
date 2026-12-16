@@ -22,18 +22,21 @@ No backend, database or runtime secret is required. Do not upload internal resea
 
 ## Language URLs
 
-| Path | Language | HTML language |
-| --- | --- | --- |
-| `/en/` | English | `en` |
-| `/jp/` | Japanese | `ja` |
-| `/tw/` | Traditional Chinese (Taiwan) | `zh-Hant` |
-| `/my/` | Malay | `ms` |
-| `/th/` | Thai | `th` |
-| `/id/` | Indonesian | `id` |
-| `/ph/` | Filipino | `fil` |
-| `/ko/` | Korean | `ko` |
+| Path | Language | HTML language | hreflang |
+| --- | --- | --- | --- |
+| `/en/` | English | `en` | `en`, `x-default` |
+| `/jp/` | Japanese | `ja` | `ja` |
+| `/tw/` | Traditional Chinese (Taiwan) | `zh-Hant` | `zh-TW` |
+| `/cn/` | Simplified Chinese | `zh-Hans` | `zh-CN` |
+| `/my/` | Malay | `ms` | `ms` |
+| `/th/` | Thai | `th` | `th` |
+| `/id/` | Indonesian | `id` | `id` |
+| `/ph/` | Filipino | `fil` | `fil` |
+| `/ko/` | Korean | `ko` | `ko` |
 
 The root `/` permanently redirects to `/en/`. Existing `/ja/`, `/zh-Hant/`, `/ms/`, and `/fil/` links permanently redirect to their new paths, including their forms without a trailing slash. The language menu, canonical URLs, and hreflang links use the new paths. Translation keys remain language codes, separate from URL paths.
+
+Hreflang and language menu (December 2026): `build.py` writes the globe menu into every page's HTML as plain `<a>` links (`language_menu()`), so crawlers and visitors without JavaScript see them; the script only opens and closes the menu. On an inner page each link goes to the same page in that language (`/ko/contact/`, …). Every page's `<head>` carries one `<link rel="alternate" hreflang>` per language plus `x-default` → `/en/` (`alternates()`), with absolute `https://` URLs to the matching page. Chinese uses region codes `zh-TW` (`/tw/`) and `zh-CN` (`/cn/`) for hreflang (`hreflangs` in `build.py`), while `<html lang>` stays `zh-Hant` / `zh-Hans`.
 
 ## Current maintenance context · October 3, 2026
 
