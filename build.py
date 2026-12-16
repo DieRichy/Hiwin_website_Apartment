@@ -25,6 +25,18 @@ for key, values in page_translations.items():
 all_translations = {**translations, **page_translations}
 labels = {'en': 'EN', 'ja': '日本語', 'zh-Hant': '繁中', 'zh-Hans': '简中', 'ms': 'MS', 'th': 'ไทย', 'id': 'ID', 'fil': 'FIL', 'ko': '한국어'}
 routes = {'en': 'en', 'ja': 'jp', 'zh-Hant': 'tw', 'zh-Hans': 'cn', 'ms': 'my', 'th': 'th', 'id': 'id', 'fil': 'ph', 'ko': 'ko'}
+# hreflang values for search engines: region-specific Chinese (zh-TW for /tw/, zh-CN for /cn/), the rest by language.
+hreflangs = {'en': 'en', 'ja': 'ja', 'zh-Hant': 'zh-TW', 'zh-Hans': 'zh-CN', 'ms': 'ms', 'th': 'th', 'id': 'id', 'fil': 'fil', 'ko': 'ko'}
+names = {'en': 'English', 'ja': '日本語', 'zh-Hant': '繁體中文', 'zh-Hans': '简体中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'id': 'Bahasa Indonesia', 'fil': 'Filipino', 'ko': '한국어'}
+def language_menu(current, slug=''):
+    """Language menu as plain links in the HTML (crawlable without JavaScript), to the same page in each language."""
+    return ''.join('<a href="/'+routes[code]+'/'+(slug+'/' if slug else '')+'" lang="'+code+'" hreflang="'+hreflangs[code]+'"'
+                   +(' aria-current="page"' if code == current else '')+'>'+names[code]+'</a>' for code in labels)
+def alternates(slug=''):
+    """hreflang links (absolute https URLs) to every language version of the page, plus x-default to English."""
+    suffix = slug+'/' if slug else ''
+    links = ''.join('<link rel="alternate" hreflang="'+hreflangs[code]+'" href="'+origin+'/'+routes[code]+'/'+suffix+'">' for code in labels)
+    return links+'<link rel="alternate" hreflang="x-default" href="'+origin+'/en/'+suffix+'">'
 origin = (os.environ.get('SITE_URL') or os.environ.get('CF_PAGES_URL') or '').rstrip('/')
 if not origin.startswith('https://'):
     raise ValueError('Set SITE_URL to the https:// website origin before building.')
@@ -102,16 +114,9 @@ for locale in labels:
     if locale == 'ms':
         # Malaysian agencies mostly serve Muslim travellers: no pork cutlet in the dining list (user, 2026-10-26).
         page = page.replace('<span>TONKATSU</span>', '')
-    for code in labels:
-        old = './' if code == 'en' else code+'/'
-        new = '/'+routes[code]+'/'
-        page = page.replace('href="'+old+'" lang="'+code+'"', 'href="'+new+'" lang="'+code+'"'+(' aria-current="page"' if code == locale else ''))
+    page = page.replace('<!--languages-->', language_menu(locale))
     path = '/'+routes[locale]+'/'
-    seo = '<link rel="canonical" href="'+origin+path+'">'
-    for code in labels:
-        url = origin + '/'+routes[code]+'/'
-        seo += '<link rel="alternate" hreflang="'+code+'" href="'+url+'">'
-    seo += '<link rel="alternate" hreflang="x-default" href="'+origin+'/en/">'
+    seo = '<link rel="canonical" href="'+origin+path+'">'+alternates()
     # Share previews (WhatsApp, LINE, Facebook) need absolute URLs and a locale.
     seo += '<meta property="og:url" content="'+origin+path+'">'
     seo += '<meta property="og:image" content="'+origin+'/assets/og-image.jpg">'
@@ -125,7 +130,6 @@ for locale in labels:
     target = output / routes[locale]
     target.mkdir(exist_ok=True)
     (target / 'index.html').write_text(page)
-names = {'en': 'English', 'ja': '日本語', 'zh-Hant': '繁體中文', 'zh-Hans': '简体中文', 'ms': 'Bahasa Melayu', 'th': 'ไทย', 'id': 'Bahasa Indonesia', 'fil': 'Filipino', 'ko': '한국어'}
 for slug in inner_pages:
     source = (pages_dir / (slug+'.html')).read_text()
     title = re.search(r'<!--title:(.*?)-->', source).group(1)
@@ -139,8 +143,7 @@ for slug in inner_pages:
         extras = ('', '') if slug == 'contact' else (part['contact'], part['support'])
         page = head+'<body class="inner-page">\n'+part['header']+'  <main id="main">\n'+body+extras[0]+'  </main>\n'+extras[1]+'</body>\n</html>\n'
         page = page.replace('{home}', '/'+route+'/')
-        menu = ''.join('<a href="/'+routes[code]+'/'+slug+'/" lang="'+code+'" hreflang="'+code+'">'+names[code]+'</a>' for code in labels)
-        page = page.replace('<!--languages-->', menu)
+        page = page.replace('<!--languages-->', language_menu(locale, slug))
         # Mark the current page in the navigation.
         page = page.replace('<a href="'+path+'">', '<a href="'+path+'" class="active" aria-current="page">')
         if locale != 'en':
@@ -150,10 +153,7 @@ for slug in inner_pages:
             page = page.replace('</head>', '<link rel="preload" as="font" type="font/ttf" href="/assets/fonts/'+font+'-400.ttf" crossorigin>\n</head>')
         if locale == 'id':
             page = page.replace('JPY 2,800', 'JPY 2.800').replace('3,000', '3.000')
-        seo = '<link rel="canonical" href="'+origin+path+'">'
-        for code in labels:
-            seo += '<link rel="alternate" hreflang="'+code+'" href="'+origin+'/'+routes[code]+'/'+slug+'/">'
-        seo += '<link rel="alternate" hreflang="x-default" href="'+origin+'/en/'+slug+'/">'
+        seo = '<link rel="canonical" href="'+origin+path+'">'+alternates(slug)
         seo += '<meta property="og:url" content="'+origin+path+'">'
         seo += '<meta property="og:image" content="'+origin+'/assets/og-image.jpg">'
         seo += '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
