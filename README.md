@@ -18,7 +18,7 @@ Attach the custom domain in Pages and use its supplied DNS record in Cloudflare.
 
 To update the website, edit source files and push to `main`. Pages builds and deploys the update automatically once Git integration is connected.
 
-No backend, database or runtime secret is required. Do not upload internal research or Sites credentials to this repository.
+No backend, database or runtime secret is required. One Pages Function, `functions/_middleware.js`, adds the visitor's country code (Cloudflare geolocation) to HTML pages as `<html data-country>`; the contact panel and contact page use it to show the contact person for the visitor's region, falling back to the page language. The country-to-person map is `market_person` in `build.py`. On local previews, add `?country=KR` (any two-letter code) to a URL to test. Do not upload internal research or Sites credentials to this repository.
 
 ## Language URLs
 

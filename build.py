@@ -14,7 +14,21 @@ for key, values in translations.items():
 # Inner pages (pages/*.html): shared head, header and contact parts; strings in pages/localization.json.
 # The support part (floating one-stop support dock) goes on every page except the contact page it links to.
 pages_dir = root / 'pages'
-part = {name: (pages_dir / ('_'+name+'.html')).read_text() for name in ('head', 'header', 'contact', 'support')}
+part = {name: (pages_dir / ('_'+name+'.html')).read_text() for name in ('head', 'header', 'contact', 'support', 'people')}
+# The contact person for each market (pages/_people.html) goes into the contact panel of every page (not the
+# contact page, which lists every market itself). Each page shows one person, chosen by region first and language
+# second (user, 2026-12-17): the HTML shows the page language's contact, and a script in the panel switches to the
+# visitor's country's contact when Cloudflare reports a country listed here (functions/_middleware.js).
+market_person = {'TW': 'lu', 'JP': 'lu', 'SG': 'lu', 'MY': 'lu', 'CN': 'lu', 'HK': 'lu',
+                 'US': 'zhang', 'AU': 'zhang', 'PH': 'zhang', 'IN': 'zhang', 'AE': 'zhang', 'TH': 'zhang',
+                 'KR': 'chen', 'VN': 'chen', 'ID': 'chen'}
+panel_person = {'en': 'zhang', 'ja': 'lu', 'zh-Hant': 'lu', 'zh-Hans': 'lu', 'ms': 'lu', 'th': 'zhang', 'fil': 'zhang', 'ko': 'chen', 'id': 'chen'}
+market_json = json.dumps(market_person, separators=(',', ':'))
+part['people'] = part['people'].replace('{market_person}', market_json)
+def people(locale):
+    person = panel_person[locale]
+    html_part = re.sub(r'<article data-person="(?!'+person+'")', '<article hidden data-person="', part['people'])
+    return html_part.replace('>QR codes for WhatsApp, LINE and WeChat<', '>Contacts for all markets and QR codes<')
 inner_pages = sorted(p.stem for p in pages_dir.glob('*.html') if not p.stem.startswith('_'))
 page_translations = json.loads((pages_dir / 'localization.json').read_text())
 for key, values in page_translations.items():
@@ -62,8 +76,16 @@ def structured_data(locale, path, page):
                           'logo': origin + '/assets/apartment11-logo.png'},
                 'address': {'@type': 'PostalAddress', 'streetAddress': '13F Quartz Shinsaibashi, 3-12-14 Minamisenba, Chuo-ku',
                             'addressLocality': 'Osaka', 'addressRegion': 'Osaka', 'postalCode': '542-0081', 'addressCountry': 'JP'},
-                'contactPoint': {'@type': 'ContactPoint', 'telephone': '+81-70-3205-9967', 'contactType': 'sales',
-                                 'areaServed': ['MY', 'SG', 'TH', 'ID', 'PH', 'TW', 'HK', 'CN', 'KR']},
+                # One sales contact per group of markets, as in pages/_people.html; sales@ covers the rest.
+                'contactPoint': [
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Lu Cheng', 'email': 'cheng.lu@hiwin-japan.co.jp',
+                     'telephone': '+81-70-6500-0342', 'areaServed': ['TW', 'JP', 'SG', 'MY', 'CN', 'HK']},
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Zhang Yuhe', 'email': 'zhang.yuhe@hiwin-japan.co.jp',
+                     'telephone': '+81-80-7667-9251', 'areaServed': ['US', 'AU', 'PH', 'IN', 'AE', 'TH']},
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Chen Xian', 'email': 'chen.xian@hiwin-japan.co.jp',
+                     'telephone': '+81-90-6996-6407', 'areaServed': ['KR', 'VN', 'ID']},
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'sales@hiwin-japan.co.jp'},
+                ],
             },
             {
                 '@type': 'WebPage',
@@ -95,7 +117,7 @@ def localize(page, locale, table):
 # Individual travellers go to the hotel's own booking site, in their language where it has one.
 direct_booking = {'ja': 'https://apartmenthotel11.com/', 'zh-Hant': 'https://apartmenthotel11.com/zh-tw/', 'zh-Hans': 'https://apartmenthotel11.com/zh-cn/', 'ko': 'https://apartmenthotel11.com/ko/'}
 for locale in labels:
-    page = template.replace('</body>', part['support'].replace('{home}', '/'+routes[locale]+'/')+'</body>')
+    page = template.replace('</body>', part['support']+'</body>').replace('<!--people-->', people(locale)).replace('{home}', '/'+routes[locale]+'/')
     for slug in inner_pages:
         # Also covers links to a part of the page, e.g. contact/#cp-wechat.
         page = re.sub('href="'+slug+'/(#[^"]*)?"', lambda m: 'href="/'+routes[locale]+'/'+slug+'/'+(m.group(1) or '')+'"', page)
@@ -135,12 +157,13 @@ for slug in inner_pages:
     title = re.search(r'<!--title:(.*?)-->', source).group(1)
     description = re.search(r'<!--description:(.*?)-->', source).group(1)
     body = re.sub(r'<!--(title|description):.*?-->\n', '', source)
+    body = body.replace('{market_person}', market_json)
     for locale in labels:
         route = routes[locale]
         path = '/'+route+'/'+slug+'/'
         head = part['head'].replace('{title}', html.escape(title, quote=False), 1).replace('{title}', html.escape(title)).replace('{description}', html.escape(description))
         # The contact page lists every channel itself, so it skips the contact panel and the dock.
-        extras = ('', '') if slug == 'contact' else (part['contact'], part['support'])
+        extras = ('', '') if slug == 'contact' else (part['contact'].replace('<!--people-->', people(locale)), part['support'])
         page = head+'<body class="inner-page">\n'+part['header']+'  <main id="main">\n'+body+extras[0]+'  </main>\n'+extras[1]+'</body>\n</html>\n'
         page = page.replace('{home}', '/'+route+'/')
         page = page.replace('<!--languages-->', language_menu(locale, slug))

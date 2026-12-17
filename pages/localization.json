@@ -1279,26 +1279,6 @@
     "ko": "여행사 전용 문의 창구 | Apartment Hotel 11",
     "zh-Hans": "旅行社合作联系窗口｜住一 Apartment Hotel 11"
   },
-  "Contact HIWIN's travel agency team for Apartment Hotel 11 in Japan on WhatsApp, LINE, WeChat, email or phone. Scan a QR code or tap to start a chat.": {
-    "ja": "Apartment Hotel 11（HIWIN）の旅行会社さま向け窓口へ、WhatsApp・LINE・WeChat・メール・電話でお問い合わせいただけます。QRコードを読み取るか、タップしてチャットを始められます。",
-    "zh-Hant": "透過 WhatsApp、LINE、微信、電子郵件或電話，聯絡 HIWIN 住一 Apartment Hotel 11 的旅行社合作窗口。掃描 QR Code 或點一下即可開始聊天。",
-    "ms": "Hubungi pasukan agensi pelancongan HIWIN untuk Apartment Hotel 11 di Jepun melalui WhatsApp, LINE, WeChat, e-mel atau telefon. Imbas kod QR atau ketik untuk mula berbual.",
-    "th": "ติดต่อทีมดูแลบริษัทนำเที่ยวของ HIWIN สำหรับ Apartment Hotel 11 ในญี่ปุ่น ผ่าน WhatsApp, LINE, WeChat, อีเมล หรือโทรศัพท์ สแกนคิวอาร์โค้ดหรือแตะเพื่อเริ่มแชท",
-    "id": "Hubungi tim agen perjalanan HIWIN untuk Apartment Hotel 11 di Jepang melalui WhatsApp, LINE, WeChat, email, atau telepon. Pindai kode QR atau ketuk untuk mulai chat.",
-    "fil": "Makipag-ugnayan sa travel agency team ng HIWIN para sa Apartment Hotel 11 sa Japan sa WhatsApp, LINE, WeChat, email o telepono. I-scan ang QR code o i-tap para magsimulang mag-chat.",
-    "ko": "WhatsApp, LINE, WeChat, 이메일 또는 전화로 일본 Apartment Hotel 11을 운영하는 HIWIN의 여행사 담당팀에 문의하세요. QR 코드를 스캔하거나 탭하면 바로 채팅을 시작할 수 있습니다.",
-    "zh-Hans": "通过 WhatsApp、LINE、微信、电子邮件或电话，联系 HIWIN 住一 Apartment Hotel 11 的旅行社合作窗口。扫描二维码或点一下即可开始聊天。"
-  },
-  "Choose the app you already use. On a phone, tap to start a chat. On a computer, scan a QR code with your phone.": {
-    "ja": "普段お使いのアプリをお選びください。スマートフォンではタップするとチャットが始まります。パソコンでは、スマートフォンでQRコードを読み取ってください。",
-    "zh-Hant": "選擇您慣用的通訊軟體即可。在手機上點一下就能開始聊天；在電腦上，請用手機掃描 QR Code。",
-    "ms": "Pilih aplikasi yang biasa anda gunakan. Di telefon, ketik untuk mula berbual. Di komputer, imbas kod QR dengan telefon anda.",
-    "th": "เลือกแอปที่คุณใช้อยู่แล้ว บนมือถือ แตะเพื่อเริ่มแชทได้ทันที บนคอมพิวเตอร์ ใช้มือถือสแกนคิวอาร์โค้ด",
-    "id": "Pilih aplikasi yang biasa Anda gunakan. Di ponsel, ketuk untuk mulai chat. Di komputer, pindai kode QR dengan ponsel Anda.",
-    "fil": "Piliin ang app na gamit mo na. Sa phone, i-tap para magsimulang mag-chat. Sa computer, i-scan ang QR code gamit ang iyong phone.",
-    "ko": "평소 사용하는 앱을 선택하세요. 휴대폰에서는 탭하면 바로 채팅이 시작되고, 컴퓨터에서는 휴대폰으로 QR 코드를 스캔하면 됩니다.",
-    "zh-Hans": "选择您常用的聊天软件。手机上点一下即可开始聊天；电脑上请用手机扫描二维码。"
-  },
   "Scan or tap to chat": {
     "ja": "QRコードまたはタップでチャット",
     "zh-Hant": "掃描或點一下即可聊天",
@@ -1328,16 +1308,6 @@
     "fil": "I-add sa LINE",
     "ko": "LINE 친구 추가",
     "zh-Hans": "添加 LINE 好友"
-  },
-  "Email, phone and office": {
-    "ja": "メール・電話・所在地",
-    "zh-Hant": "電子郵件、電話與公司地址",
-    "ms": "E-mel, telefon dan pejabat",
-    "th": "อีเมล โทรศัพท์ และที่อยู่สำนักงาน",
-    "id": "Email, telepon, dan kantor",
-    "fil": "Email, telepono at opisina",
-    "ko": "이메일, 전화, 사무실",
-    "zh-Hans": "邮箱、电话与公司地址"
   },
   "Phone": {
     "ja": "電話",
@@ -2908,5 +2878,55 @@
     "ms": "Turut tersedia, tidak dipaparkan di atas. Tanya kami untuk pilihan.",
     "id": "Juga tersedia, tidak ditampilkan di atas. Tanyakan pilihan kepada kami.",
     "fil": "Available din, hindi nakalista sa itaas. Magtanong lang para sa options."
+  },
+  "Markets": {
+    "ja": "国・地域",
+    "zh-Hant": "市場",
+    "zh-Hans": "市场",
+    "ko": "국가",
+    "th": "ประเทศ",
+    "ms": "Negara",
+    "id": "Negara",
+    "fil": "Mga bansa"
+  },
+  "WeChat ID": {
+    "ja": "WeChat ID",
+    "zh-Hant": "微信號",
+    "zh-Hans": "微信号",
+    "ko": "WeChat ID",
+    "th": "WeChat ID",
+    "ms": "ID WeChat",
+    "id": "ID WeChat",
+    "fil": "WeChat ID"
+  },
+  "Contact HIWIN's travel agency team for Apartment Hotel 11 in Japan. Find the contact person for your market and reach them on WhatsApp, LINE, WeChat or email.": {
+    "ja": "Apartment Hotel 11（HIWIN）の旅行会社さま向け窓口です。国・地域ごとの担当者に、WhatsApp・LINE・WeChat・メールで直接お問い合わせいただけます。",
+    "zh-Hant": "HIWIN 住一 Apartment Hotel 11 的旅行社合作窗口。依市場找到負責窗口，透過 WhatsApp、LINE、微信或電子郵件直接聯絡。",
+    "zh-Hans": "HIWIN 住一 Apartment Hotel 11 的旅行社合作窗口。按市场找到对应负责人，通过 WhatsApp、LINE、微信或电子邮件直接联系。",
+    "ko": "일본 Apartment Hotel 11을 운영하는 HIWIN의 여행사 담당 창구입니다. 국가별 담당자에게 WhatsApp, LINE, WeChat 또는 이메일로 바로 문의하세요.",
+    "th": "ติดต่อทีมดูแลบริษัทนำเที่ยวของ HIWIN สำหรับ Apartment Hotel 11 ในญี่ปุ่น ค้นหาผู้ดูแลประเทศของคุณ แล้วติดต่อผ่าน WhatsApp, LINE, WeChat หรืออีเมล",
+    "ms": "Hubungi pasukan agensi pelancongan HIWIN untuk Apartment Hotel 11 di Jepun. Cari wakil bagi negara anda dan hubungi mereka melalui WhatsApp, LINE, WeChat atau e-mel.",
+    "id": "Hubungi tim agen perjalanan HIWIN untuk Apartment Hotel 11 di Jepang. Temukan kontak untuk negara Anda dan hubungi melalui WhatsApp, LINE, WeChat, atau email.",
+    "fil": "Makipag-ugnayan sa travel agency team ng HIWIN para sa Apartment Hotel 11 sa Japan. Hanapin ang contact person ng inyong bansa at kausapin sila sa WhatsApp, LINE, WeChat o email."
+  },
+  "Other markets and office": {
+    "ja": "その他の国・地域・所在地",
+    "zh-Hant": "其他市場與公司地址",
+    "zh-Hans": "其他市场与公司地址",
+    "ko": "기타 국가 및 사무실",
+    "th": "ประเทศอื่น ๆ และที่อยู่สำนักงาน",
+    "ms": "Negara lain dan pejabat",
+    "id": "Negara lain dan kantor",
+    "fil": "Ibang bansa at opisina"
+  },
+  "Choose your market to reach the person who handles it.": {
+    "ja": "国・地域を選ぶと、担当者に直接ご連絡いただけます。",
+    "zh-Hant": "選擇貴公司所在的市場，即可直接聯絡負責窗口。",
+    "zh-Hans": "选择贵公司所在的市场，即可直接联系对应负责人。",
+    "ko": "귀사의 국가를 선택하면 담당자에게 바로 연락할 수 있습니다.",
+    "th": "เลือกประเทศของคุณเพื่อติดต่อผู้ดูแลโดยตรง",
+    "ms": "Pilih negara anda untuk menghubungi wakil yang menguruskannya.",
+    "id": "Pilih negara Anda untuk menghubungi staf yang menanganinya.",
+    "fil": "Piliin ang inyong bansa para makausap ang taong humahawak nito."
   }
 }

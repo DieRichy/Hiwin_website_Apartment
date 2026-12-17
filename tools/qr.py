@@ -18,6 +18,19 @@ codes = {
     'line-7032059967': ('https://line.me/ti/p/4f6w-2z54b', 'line'),
     # LINE, +81 70-5669-8688 (Liping Wang)
     'line-7056698688': ('https://line.me/ti/p/5MqWu953ES', 'line'),
+    # Contacts by market (mail tool contact settings / HIWIN 住一知识库, 2026-12-17).
+    # 陸呈 Lu Cheng: Taiwan, Japan, Singapore, Malaysia
+    'whatsapp-lu-cheng': ('https://wa.me/qr/6EBTG4DCIEN6F1?s=p', 'whatsapp'),
+    'line-lu-cheng': ('https://line.me/ti/p/qPvjzkm6TQ', 'line'),
+    # 張彧赫 Zhang Yuhe: USA, Australia, Philippines, India, UAE, Thailand
+    'whatsapp-zhang-yuhe': ('https://wa.me/qr/NLKAQEEYUTJOD1?s=p', 'whatsapp'),
+    'line-zhang-yuhe': ('https://line.me/ti/p/f-fkTN8vQj', 'line'),
+    # 陳先 Chen Xian: Korea, Vietnam (LINE: his preferred account)
+    'whatsapp-chen-xian': ('https://wa.me/qr/3IWCGPCBQW47M1?s=p', 'whatsapp'),
+    'line-chen-xian': ('https://line.me/ti/p/DyTMNHfXjK', 'line'),
+    # WeChat "L." (陸呈, ID Rikutei1) and "Z.yuhe" (張彧赫, ID zyh0501), from HIWIN 住一知识库
+    'wechat-lu-cheng': ('https://u.wechat.com/kMPGAifIO2CwvVr2Jw-k6so?s=2', 'wechat'),
+    'wechat-zhang-yuhe': ('https://u.wechat.com/MAgkEyr6FpISZFZvDyjCUxU?s=2', 'wechat'),
     # WeChat "AM2課 陳 先"
     'wechat-chen-xian': ('https://u.wechat.com/kONreVwcoC63zArDsIKdHNo?s=2', 'wechat'),
 }

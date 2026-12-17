@@ -1338,5 +1338,135 @@
     "id": "Kami urus penginapan.",
     "fil": "Kami ang bahala.",
     "zh-Hans": "住宿交给我们。"
+  },
+  "Your contact by market": {
+    "ja": "国・地域別のご担当者",
+    "zh-Hant": "各市場聯絡窗口",
+    "zh-Hans": "各市场对接人",
+    "ko": "국가별 담당자",
+    "th": "ผู้ดูแลตามประเทศ",
+    "ms": "Wakil mengikut negara",
+    "id": "Kontak per negara",
+    "fil": "Contact person ayon sa bansa"
+  },
+  "USA · Australia · Philippines · India · UAE · Thailand": {
+    "ja": "アメリカ・オーストラリア・フィリピン・インド・UAE・タイ",
+    "zh-Hant": "美國・澳洲・菲律賓・印度・阿聯・泰國",
+    "zh-Hans": "美国・澳大利亚・菲律宾・印度・阿联酋・泰国",
+    "ko": "미국 · 호주 · 필리핀 · 인도 · UAE · 태국",
+    "th": "สหรัฐอเมริกา · ออสเตรเลีย · ฟิลิปปินส์ · อินเดีย · UAE · ไทย",
+    "ms": "AS · Australia · Filipina · India · UAE · Thailand",
+    "id": "AS · Australia · Filipina · India · UEA · Thailand",
+    "fil": "USA · Australia · Pilipinas · India · UAE · Thailand"
+  },
+  "Other markets": {
+    "ja": "その他の国・地域",
+    "zh-Hant": "其他市場",
+    "zh-Hans": "其他市场",
+    "ko": "기타 국가",
+    "th": "ประเทศอื่น ๆ",
+    "ms": "Negara lain",
+    "id": "Negara lain",
+    "fil": "Ibang bansa"
+  },
+  "Lu Cheng": {
+    "ja": "陸 呈",
+    "zh-Hant": "陸呈",
+    "zh-Hans": "陆呈",
+    "ko": "Lu Cheng",
+    "th": "Lu Cheng",
+    "ms": "Lu Cheng",
+    "id": "Lu Cheng",
+    "fil": "Lu Cheng"
+  },
+  "Zhang Yuhe": {
+    "ja": "張 彧赫",
+    "zh-Hant": "張彧赫",
+    "zh-Hans": "张彧赫",
+    "ko": "Zhang Yuhe",
+    "th": "Zhang Yuhe",
+    "ms": "Zhang Yuhe",
+    "id": "Zhang Yuhe",
+    "fil": "Zhang Yuhe"
+  },
+  "Chen Xian": {
+    "ja": "陳 先",
+    "zh-Hant": "陳先",
+    "zh-Hans": "陈先",
+    "ko": "Chen Xian",
+    "th": "Chen Xian",
+    "ms": "Chen Xian",
+    "id": "Chen Xian",
+    "fil": "Chen Xian"
+  },
+  "QR code": {
+    "ja": "QRコード",
+    "zh-Hant": "QR Code",
+    "zh-Hans": "二维码",
+    "ko": "QR 코드",
+    "th": "คิวอาร์โค้ด",
+    "ms": "Kod QR",
+    "id": "Kode QR",
+    "fil": "QR code"
+  },
+  "QR codes for WhatsApp, LINE and WeChat": {
+    "ja": "WhatsApp・LINE・WeChatのQRコード",
+    "zh-Hant": "WhatsApp、LINE、微信 QR Code",
+    "zh-Hans": "WhatsApp、LINE、微信二维码",
+    "ko": "WhatsApp · LINE · WeChat QR 코드",
+    "th": "คิวอาร์โค้ด WhatsApp, LINE และ WeChat",
+    "ms": "Kod QR WhatsApp, LINE dan WeChat",
+    "id": "Kode QR WhatsApp, LINE, dan WeChat",
+    "fil": "QR code ng WhatsApp, LINE at WeChat"
+  },
+  "Taiwan · Japan · Singapore · Malaysia · Mainland China · Hong Kong": {
+    "ja": "台湾・日本・シンガポール・マレーシア・中国本土・香港",
+    "zh-Hant": "台灣・日本・新加坡・馬來西亞・中國大陸・香港",
+    "zh-Hans": "台湾・日本・新加坡・马来西亚・中国大陆・香港",
+    "ko": "대만 · 일본 · 싱가포르 · 말레이시아 · 중국 본토 · 홍콩",
+    "th": "ไต้หวัน · ญี่ปุ่น · สิงคโปร์ · มาเลเซีย · จีนแผ่นดินใหญ่ · ฮ่องกง",
+    "ms": "Taiwan · Jepun · Singapura · Malaysia · Tanah Besar China · Hong Kong",
+    "id": "Taiwan · Jepang · Singapura · Malaysia · Tiongkok Daratan · Hong Kong",
+    "fil": "Taiwan · Japan · Singapore · Malaysia · Mainland China · Hong Kong"
+  },
+  "Korea · Vietnam · Indonesia": {
+    "ja": "韓国・ベトナム・インドネシア",
+    "zh-Hant": "韓國・越南・印尼",
+    "zh-Hans": "韩国・越南・印度尼西亚",
+    "ko": "한국 · 베트남 · 인도네시아",
+    "th": "เกาหลี · เวียดนาม · อินโดนีเซีย",
+    "ms": "Korea · Vietnam · Indonesia",
+    "id": "Korea · Vietnam · Indonesia",
+    "fil": "Korea · Vietnam · Indonesia"
+  },
+  "Contacts for all markets and QR codes": {
+    "ja": "すべての国・地域の担当者とQRコード",
+    "zh-Hant": "所有市場聯絡窗口與 QR Code",
+    "zh-Hans": "所有市场对接人与二维码",
+    "ko": "전체 국가 담당자 및 QR 코드",
+    "th": "ผู้ดูแลทุกประเทศและคิวอาร์โค้ด",
+    "ms": "Wakil semua negara dan kod QR",
+    "id": "Kontak semua negara dan kode QR",
+    "fil": "Contact ng lahat ng bansa at QR code"
+  },
+  "Contact person": {
+    "ja": "担当者",
+    "zh-Hant": "聯絡人",
+    "zh-Hans": "联络人",
+    "ko": "담당자",
+    "th": "ผู้ติดต่อ",
+    "ms": "Pegawai perhubungan",
+    "id": "Narahubung",
+    "fil": "Contact person"
+  },
+  "Markets handled": {
+    "ja": "担当国・地域",
+    "zh-Hant": "負責市場",
+    "zh-Hans": "负责市场",
+    "ko": "담당 국가",
+    "th": "ประเทศที่ดูแล",
+    "ms": "Negara",
+    "id": "Negara",
+    "fil": "Mga bansa"
   }
 }

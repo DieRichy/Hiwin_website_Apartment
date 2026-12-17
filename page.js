@@ -77,8 +77,9 @@ if (strip) {
   };
   requestAnimationFrame(tick);
 }
-// Contact page on phones: WhatsApp / LINE / WeChat tabs show one group of QR cards at a time (CSS shows all
-// groups on wider screens). LINE opens first for Japanese, Traditional Chinese and Thai, WeChat for Simplified Chinese.
+// Contact page: one tab per group of markets, each showing that market's contact person and their QR codes.
+// The tab for the visitor's country opens first, else the page language's market (Lu Cheng: Taiwan, Japan, Malaysia, China; Zhang Yuhe:
+// English, Thailand, the Philippines; Chen Xian: Korea, Indonesia). Without JavaScript all three groups show one after another.
 const chatGroups = document.querySelector('.cp-groups');
 if (chatGroups) {
   const tabs = [...chatGroups.querySelectorAll('[role=tab]')];
@@ -99,9 +100,17 @@ if (chatGroups) {
     });
   });
   const lang = document.documentElement.lang;
-  const preferred = lang === 'zh-Hans' ? 'cp-tab-wechat' : ['ja', 'zh-Hant', 'th'].includes(lang) ? 'cp-tab-line' : 'cp-tab-whatsapp';
-  // A link to one group (e.g. the homepage's WeChat button, #cp-wechat) opens that group's tab.
-  const linked = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  // Region first (data-country from functions/_middleware.js; ?country=XX on local previews), language second.
+  const country = document.documentElement.dataset.country || (location.hostname !== 'hiwin-partners.com' && new URLSearchParams(location.search).get('country'));
+  const byCountry = JSON.parse(chatGroups.dataset.markets || '{}')[country];
+  // A link from another page names the person that page showed (?contact=zhang), so the visitor sees the same person here.
+  const fromPage = new URLSearchParams(location.search).get('contact');
+  const chosen = ['lu', 'zhang', 'chen'].includes(fromPage) ? fromPage : byCountry;
+  const preferred = chosen ? 'cp-tab-' + chosen : {en: 'cp-tab-zhang', th: 'cp-tab-zhang', fil: 'cp-tab-zhang', ko: 'cp-tab-chen', id: 'cp-tab-chen'}[lang] || 'cp-tab-lu';
+  // A link to one group (e.g. the contact panel's WeChat link, #cp-chen) opens that group's tab.
+  // Older links to the WeChat group (#cp-wechat) open Chen Xian, whose WeChat QR code was there.
+  const hash = location.hash === '#cp-wechat' ? '#cp-chen' : location.hash;
+  const linked = tabs.find(t => '#' + t.getAttribute('aria-controls') === hash);
   select(linked || document.getElementById(preferred));
   chatGroups.classList.add('cp-tabbed');
 }

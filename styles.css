@@ -1507,3 +1507,75 @@ a.op-chip-link{transition:border-color .2s,background .2s}a.op-chip-link span{bo
 @media(min-width:1101px){.op-map{grid-template-columns:minmax(0,620px) 1fr;gap:44px}}
 .op-map-poi b{background:transparent;padding:0;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff,0 1px 2px #fff}
 @media(min-width:761px) and (max-width:1100px){.op-map-static{max-width:600px}}
+/* Contact person by market (pages/_people.html), in the brown contact panel of every page: markets, name, then
+   email / WhatsApp / LINE / WeChat as tappable outline chips. On wide screens it fills the panel's right column. */
+.contact-people{margin-top:28px;padding-top:22px;border-top:1px solid #ffffff30}
+.contact-people-title{font-size:15px;line-height:1.5;color:#d3c9bc;margin:0 0 4px}
+.contact-person{padding:16px 0 18px;border-bottom:1px solid #ffffff22}
+.person-markets{margin:0;font-size:15px;line-height:1.5;color:#dbc396}
+.contact-person h4{margin:4px 0 0;font-size:21px;line-height:1.35;font-weight:600;color:#fff}
+.contact-person ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.contact-person li{min-width:0;max-width:100%}
+.contact-person a{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:42px;padding:7px 12px;border:1px solid #ffffff45;color:#fff;font-size:15px;line-height:1.35;transition:border-color .2s,background .2s}
+.contact-person a:hover{border-color:#dbc396;background:#ffffff12}
+.contact-person a span{overflow-wrap:anywhere}.contact-person a small{font-size:14px;color:#d3c9bc;white-space:nowrap;font-variant-numeric:tabular-nums;font-family:Arial,"Helvetica Neue",sans-serif}
+.contact-person .ch{flex-shrink:0;font-size:17px}
+.contact-person.is-general ul{margin-top:10px}
+.contact-people-qr{display:inline-block;margin-top:18px;color:#f1e9dc;font-size:15px;line-height:1.5;border-bottom:1px solid #dbc396;padding-bottom:2px}.contact-people-qr:after{content:" →";color:#dbc396}.contact-people-qr:hover{color:#fff}
+@media(min-width:900px){.contact-info>.contact-people{grid-column:2;grid-row:1/span 9;margin-top:0;padding:0 0 0 48px;border-top:0;border-left:1px solid #ffffff30}.contact-person:first-of-type{padding-top:10px}}
+@media(max-width:360px){.contact-person a{padding:7px 10px;gap:6px;font-size:14px}}
+/* Contact page: one tab per group of markets (page.js adds .cp-tabbed); each tab shows that market's contact
+   person on the left and their WhatsApp / LINE / WeChat QR cards on the right. Phones stack the tabs and show
+   the QR cards two to a row. */
+.cp-groups{display:block}
+.cp-group+.cp-group{margin-top:48px}.cp-tabbed .cp-group+.cp-group{margin-top:0}
+.cp-group{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px 48px;align-items:start}
+.cp-tabbed .cp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:36px;border:1px solid var(--ink)}
+.cp-tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:64px;padding:12px 18px;border:0;background:#fff;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
+.cp-tabs button+button{border-left:1px solid var(--ink)}.cp-tabs button:hover{background:var(--cream)}
+.cp-tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.cp-tab-markets{font-size:16px;font-weight:600;line-height:1.4}
+.cp-tabs button:focus-visible{outline-offset:-5px}
+.cp-person-markets{margin:0;font-size:15px;line-height:1.5;color:#86642a;letter-spacing:.3px}
+.cp-person h3{margin:6px 0 0;font-size:30px;line-height:1.25;letter-spacing:-.5px}
+.cp-person-mail{margin-top:14px;font-size:16px;line-height:1.5}.cp-person-mail a{display:inline-flex;align-items:center;gap:8px;max-width:100%;color:var(--ink);border-bottom:1px solid var(--line);overflow-wrap:anywhere}.cp-person-mail a:hover{border-color:var(--gold)}.cp-person-mail .ch{flex-shrink:0;font-size:17px;color:var(--gold)}
+.cp-group .cp-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:760px}
+.cp-app{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:16px;font-weight:600;line-height:1.4}.cp-app .ch{font-size:18px;flex-shrink:0}
+.cp-app+.cp-number{margin-top:4px}
+.cp-id-label{margin-top:4px;font-size:15px;color:var(--muted)}.cp-id-label+.cp-number{margin-top:0;font-size:18px;font-weight:600;color:var(--ink)}
+@media(max-width:760px){.cp-tabbed .cp-tabs{grid-template-columns:1fr;margin-bottom:24px}.cp-tabs button{min-height:56px;padding:10px 14px}.cp-tabs button+button{border-left:0;border-top:1px solid var(--ink)}
+.cp-tab-markets{font-size:15px}
+.cp-group{grid-template-columns:1fr;gap:18px}.cp-person h3{font-size:26px}
+.cp-group .cp-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cp-app{margin-top:10px;font-size:15px}
+.cp-tabbed .cp-tabs .ch{display:none}}
+.cp-tabbed .cp-group:not(.is-active){display:none}
+/* Phones: chips that carry a number or ID show only the app icon and the number (the app name stays for screen
+   readers), so WhatsApp and LINE share one row and each contact takes two to three rows instead of four. */
+@media(max-width:760px){.contact-person{padding:14px 0 16px}.contact-person ul{gap:6px;margin-top:10px}.contact-person a{min-height:40px;padding:6px 10px;gap:7px}
+.contact-person a:has(small)>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.contact-person a small{font-size:15px;color:#fff}}
+/* Contact person blocks: a small "Contact person" label, the name, then "Markets handled" as a label/value pair
+   (no colon, so Chinese and Japanese read naturally). Panel (dark) and contact page (light) versions. */
+.person-label{margin:0;font-size:14px;line-height:1.4;color:#d3c9bc;letter-spacing:.5px}
+.contact-person h4{margin-top:2px;font-size:24px}
+.person-markets{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:6px}.person-markets span:first-child{color:#d3c9bc;white-space:nowrap}.person-markets span+span{color:#dbc396}
+.contact-person:first-child{padding-top:0}
+@media(min-width:900px){.contact-info>.contact-people .contact-person:first-child{padding-top:0}}
+.cp-person-label{margin:0;font-size:15px;line-height:1.4;color:var(--muted);letter-spacing:.5px}
+.cp-person h3{margin-top:2px}
+.cp-person-markets{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:10px;color:var(--ink)}.cp-person-markets span:first-child{color:var(--muted);white-space:nowrap}.cp-person-markets span+span{color:#86642a}
+/* Phone numbers and IDs on the QR cards stay on one line (Arial digits are narrower than the CJK fonts'). */
+.cp-card .cp-number{white-space:nowrap;font-family:Arial,"Helvetica Neue",sans-serif}
+@media(max-width:374px){.cp-card .cp-number{font-size:14px}}
+/* Contact panel QR codes (user, 2026-12-17): wide screens show the shown contact's WhatsApp / LINE / WeChat QR codes
+   under the email; phones keep the tap-to-chat chips instead (QR codes can't be scanned on the same phone). */
+.person-qr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:420px;margin-top:18px}
+.person-qr>*{display:flex;flex-direction:column;min-width:0;color:#fff}
+.person-qr img{width:100%;max-width:120px;height:auto;aspect-ratio:1;background:#fff}
+.person-qr span{margin-top:10px;font-size:15px;font-weight:600;line-height:1.4}
+.person-qr small{margin-top:2px;font-size:13px;line-height:1.4;color:#d3c9bc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Arial,"Helvetica Neue",sans-serif}
+.person-qr a:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:761px){.contact-person li.chip-app{display:none}}
+@media(max-width:760px){.person-qr{display:none}}
+/* Wide screens: contact details in the panel are plain links without the outline box (user, 2026-12-17);
+   phones keep the boxed tap targets. */
+@media(min-width:761px){.contact-person ul a{min-height:0;padding:2px 0;border:0;border-bottom:1px solid transparent}.contact-person ul a:hover{background:none;border-bottom-color:#dbc396}}
