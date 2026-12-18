@@ -79,7 +79,7 @@ if (strip) {
 }
 // Contact page: one tab per group of markets, each showing that market's contact person and their QR codes.
 // The tab for the visitor's country opens first, else the page language's market (Lu Cheng: Taiwan, Japan, Malaysia, China; Zhang Yuhe:
-// English, Thailand, the Philippines; Chen Xian: Korea, Indonesia). Without JavaScript all three groups show one after another.
+// English, Thailand, the Philippines; Chen Xian: Vietnam, Indonesia; Im Yeonji: Korea). Without JavaScript all three groups show one after another.
 const chatGroups = document.querySelector('.cp-groups');
 if (chatGroups) {
   const tabs = [...chatGroups.querySelectorAll('[role=tab]')];
@@ -105,8 +105,8 @@ if (chatGroups) {
   const byCountry = JSON.parse(chatGroups.dataset.markets || '{}')[country];
   // A link from another page names the person that page showed (?contact=zhang), so the visitor sees the same person here.
   const fromPage = new URLSearchParams(location.search).get('contact');
-  const chosen = ['lu', 'zhang', 'chen'].includes(fromPage) ? fromPage : byCountry;
-  const preferred = chosen ? 'cp-tab-' + chosen : {en: 'cp-tab-zhang', th: 'cp-tab-zhang', fil: 'cp-tab-zhang', ko: 'cp-tab-chen', id: 'cp-tab-chen'}[lang] || 'cp-tab-lu';
+  const chosen = ['lu', 'zhang', 'chen', 'im'].includes(fromPage) ? fromPage : byCountry;
+  const preferred = chosen ? 'cp-tab-' + chosen : {en: 'cp-tab-zhang', th: 'cp-tab-zhang', fil: 'cp-tab-zhang', ko: 'cp-tab-im', id: 'cp-tab-chen'}[lang] || 'cp-tab-lu';
   // A link to one group (e.g. the contact panel's WeChat link, #cp-chen) opens that group's tab.
   // Older links to the WeChat group (#cp-wechat) open Chen Xian, whose WeChat QR code was there.
   const hash = location.hash === '#cp-wechat' ? '#cp-chen' : location.hash;

@@ -9,6 +9,7 @@ document.addEventListener('click', event => {
   else if (destination.protocol === 'tel:') channel = 'phone';
   else if (destination.hostname === 'wa.me') channel = 'whatsapp';
   else if (destination.hostname === 'line.me') channel = 'line';
+  else if (destination.hostname === 'qr.kakao.com') channel = 'kakaotalk';
   if (!channel) return;
   // Send only channel and page language, without recipient details or link text.
   window.gtag('event', 'contact_click', {
