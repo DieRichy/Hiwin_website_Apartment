@@ -1256,7 +1256,7 @@ html[lang=ko] .restaurant-grid h4{font-family:"Hiragino Kaku Gothic ProN","Yu Go
 .contact-channels dd{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.contact-channels dd>span{color:#c1ac8b}
 /* Channel icons (assets/icons/*.svg), drawn in the current text colour. */
 .ch{display:block;width:1em;height:1em;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
-.ch-whatsapp{-webkit-mask-image:url("assets/icons/whatsapp.svg");mask-image:url("assets/icons/whatsapp.svg")}.ch-line{-webkit-mask-image:url("assets/icons/line.svg");mask-image:url("assets/icons/line.svg")}.ch-wechat{-webkit-mask-image:url("assets/icons/wechat.svg");mask-image:url("assets/icons/wechat.svg")}.ch-phone{-webkit-mask-image:url("assets/icons/phone.svg");mask-image:url("assets/icons/phone.svg")}.ch-mail{-webkit-mask-image:url("assets/icons/mail.svg");mask-image:url("assets/icons/mail.svg")}
+.ch-whatsapp{-webkit-mask-image:url("assets/icons/whatsapp.svg");mask-image:url("assets/icons/whatsapp.svg")}.ch-line{-webkit-mask-image:url("assets/icons/line.svg");mask-image:url("assets/icons/line.svg")}.ch-wechat{-webkit-mask-image:url("assets/icons/wechat.svg");mask-image:url("assets/icons/wechat.svg")}.ch-kakaotalk{-webkit-mask-image:url("assets/icons/kakaotalk.svg");mask-image:url("assets/icons/kakaotalk.svg")}.ch-phone{-webkit-mask-image:url("assets/icons/phone.svg");mask-image:url("assets/icons/phone.svg")}.ch-mail{-webkit-mask-image:url("assets/icons/mail.svg");mask-image:url("assets/icons/mail.svg")}
 .ch-badge{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px}
 /* One-stop support dock (pages/_support.html, support.js): bottom right, open by default, can be minimised. It sits
    under the header so the open phone menu and the language list cover it. */
@@ -1304,7 +1304,7 @@ html[lang=ja] .support-eyebrow,html:is([lang=zh-Hant],[lang=zh-Hans]) .support-e
 @media(max-width:760px){.cp-hero{padding:44px 0 40px}.cp-hero h1{font-size:38px;margin:18px 0}.cp-summary{font-size:17px}.cp-section{padding-top:48px}.cp-head{margin-bottom:20px}.cp-section .cp-head h2{font-size:26px}
 .cp-groups{grid-template-columns:1fr;gap:28px}.cp-tiles{gap:12px}
 .cp-card{padding:14px 14px 16px}.cp-number{margin-top:12px;font-size:15px}.cp-card:not(a) .cp-number{font-size:15px}.cp-action{font-size:15px;margin-top:6px}
-.cp-tabbed{gap:0}.cp-tabbed .cp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px;border:1px solid var(--ink)}
+.cp-tabbed{gap:0}.cp-tabbed .cp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px;border:1px solid var(--ink)}
 .cp-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:48px;padding:8px 4px;border:0;background:#fff;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}.cp-tabs button+button{border-left:1px solid var(--ink)}.cp-tabs button[aria-selected=true]{background:var(--ink);color:#fff}.cp-tabs .ch{font-size:17px;flex-shrink:0}.cp-tabs button:focus-visible{outline-offset:-5px}
 .cp-tabbed .cp-group:not(.is-active){display:none}.cp-tabbed .cp-group-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cp-list div{grid-template-columns:96px minmax(0,1fr)}.cp-list dd{font-size:16px}.cp-more footer{margin-top:40px}}
@@ -1530,7 +1530,7 @@ a.op-chip-link{transition:border-color .2s,background .2s}a.op-chip-link span{bo
 .cp-groups{display:block}
 .cp-group+.cp-group{margin-top:48px}.cp-tabbed .cp-group+.cp-group{margin-top:0}
 .cp-group{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px 48px;align-items:start}
-.cp-tabbed .cp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:36px;border:1px solid var(--ink)}
+.cp-tabbed .cp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:36px;border:1px solid var(--ink)}
 .cp-tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;min-height:64px;padding:12px 18px;border:0;background:#fff;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer}
 .cp-tabs button+button{border-left:1px solid var(--ink)}.cp-tabs button:hover{background:var(--cream)}
 .cp-tabs button[aria-selected=true]{background:var(--ink);color:#fff}

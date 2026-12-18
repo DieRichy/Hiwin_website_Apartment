@@ -21,8 +21,8 @@ part = {name: (pages_dir / ('_'+name+'.html')).read_text() for name in ('head', 
 # visitor's country's contact when Cloudflare reports a country listed here (functions/_middleware.js).
 market_person = {'TW': 'lu', 'JP': 'lu', 'SG': 'lu', 'MY': 'lu', 'CN': 'lu', 'HK': 'lu',
                  'US': 'zhang', 'AU': 'zhang', 'PH': 'zhang', 'IN': 'zhang', 'AE': 'zhang', 'TH': 'zhang',
-                 'KR': 'chen', 'VN': 'chen', 'ID': 'chen'}
-panel_person = {'en': 'zhang', 'ja': 'lu', 'zh-Hant': 'lu', 'zh-Hans': 'lu', 'ms': 'lu', 'th': 'zhang', 'fil': 'zhang', 'ko': 'chen', 'id': 'chen'}
+                 'KR': 'im', 'VN': 'chen', 'ID': 'chen'}
+panel_person = {'en': 'zhang', 'ja': 'lu', 'zh-Hant': 'lu', 'zh-Hans': 'lu', 'ms': 'lu', 'th': 'zhang', 'fil': 'zhang', 'ko': 'im', 'id': 'chen'}
 market_json = json.dumps(market_person, separators=(',', ':'))
 part['people'] = part['people'].replace('{market_person}', market_json)
 def people(locale):
@@ -83,7 +83,9 @@ def structured_data(locale, path, page):
                     {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Zhang Yuhe', 'email': 'zhang.yuhe@hiwin-japan.co.jp',
                      'telephone': '+81-80-7667-9251', 'areaServed': ['US', 'AU', 'PH', 'IN', 'AE', 'TH']},
                     {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Chen Xian', 'email': 'chen.xian@hiwin-japan.co.jp',
-                     'telephone': '+81-90-6996-6407', 'areaServed': ['KR', 'VN', 'ID']},
+                     'telephone': '+81-90-6996-6407', 'areaServed': ['VN', 'ID']},
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Im Yeonji', 'email': 'yeonji.imu@hiwin-japan.co.jp',
+                     'areaServed': ['KR']},
                     {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'sales@hiwin-japan.co.jp'},
                 ],
             },

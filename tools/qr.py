@@ -25,9 +25,12 @@ codes = {
     # 張彧赫 Zhang Yuhe: USA, Australia, Philippines, India, UAE, Thailand
     'whatsapp-zhang-yuhe': ('https://wa.me/qr/NLKAQEEYUTJOD1?s=p', 'whatsapp'),
     'line-zhang-yuhe': ('https://line.me/ti/p/f-fkTN8vQj', 'line'),
-    # 陳先 Chen Xian: Korea, Vietnam (LINE: his preferred account)
+    # 陳先 Chen Xian: Vietnam, Indonesia (Korea moved to Im Yeonji 2026-12-18) (LINE: his preferred account)
     'whatsapp-chen-xian': ('https://wa.me/qr/3IWCGPCBQW47M1?s=p', 'whatsapp'),
     'line-chen-xian': ('https://line.me/ti/p/DyTMNHfXjK', 'line'),
+    # 임연지 Im Yeonji: Korea (from 2026-12-18; LINE and KakaoTalk from her QR codes in HIWIN 住一知识库)
+    'line-im-yeonji': ('https://line.me/ti/p/vAUx_hF-zj', 'line'),
+    'kakaotalk-im-yeonji': ('http://qr.kakao.com/talk/jG.G7hbE3ZXAdxWPBg2JwavM2fw-', 'kakaotalk'),
     # WeChat "L." (陸呈, ID Rikutei1) and "Z.yuhe" (張彧赫, ID zyh0501), from HIWIN 住一知识库
     'wechat-lu-cheng': ('https://u.wechat.com/kMPGAifIO2CwvVr2Jw-k6so?s=2', 'wechat'),
     'wechat-zhang-yuhe': ('https://u.wechat.com/MAgkEyr6FpISZFZvDyjCUxU?s=2', 'wechat'),

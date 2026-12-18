@@ -54,7 +54,7 @@ Submit `https://hiwin-partners.com/sitemap.xml` to the domain property in Google
 
 The production hostname `hiwin-partners.com` uses GA4 measurement ID `G-TNJQEP3WWM` (web stream `hp main site`). The Google tag appears once on every language page. Other hostnames, including local and Cloudflare preview addresses, do not initialize this property.
 
-`analytics.js` sends one `contact_click` event for an Email, phone, WhatsApp or LINE link click. Parameters are `contact_channel` and `site_language`; the custom event does not include destination contact details or link text. A contact click is not a confirmed enquiry. Enhanced measurement remains managed in GA4.
+`analytics.js` sends one `contact_click` event for an Email, phone, WhatsApp, LINE or KakaoTalk link click. Parameters are `contact_channel` and `site_language`; the custom event does not include destination contact details or link text. A contact click is not a confirmed enquiry. Enhanced measurement remains managed in GA4.
 
 Validate installation using the stream's Google tag test and GA4 Realtime. For channel and language breakdowns in standard reports, create event-scoped custom dimensions for these two event parameters.
 

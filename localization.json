@@ -1468,5 +1468,35 @@
     "ms": "Negara",
     "id": "Negara",
     "fil": "Mga bansa"
+  },
+  "Vietnam · Indonesia": {
+    "ja": "ベトナム・インドネシア",
+    "zh-Hant": "越南・印尼",
+    "ms": "Vietnam · Indonesia",
+    "th": "เวียดนาม · อินโดนีเซีย",
+    "id": "Vietnam · Indonesia",
+    "fil": "Vietnam · Indonesia",
+    "ko": "베트남 · 인도네시아",
+    "zh-Hans": "越南・印度尼西亚"
+  },
+  "Korea": {
+    "ja": "韓国",
+    "zh-Hant": "韓國",
+    "ms": "Korea",
+    "th": "เกาหลี",
+    "id": "Korea",
+    "fil": "Korea",
+    "ko": "한국",
+    "zh-Hans": "韩国"
+  },
+  "Im Yeonji": {
+    "ja": "イム・ヨンジ",
+    "zh-Hant": "Im Yeonji",
+    "ms": "Im Yeonji",
+    "th": "Im Yeonji",
+    "id": "Im Yeonji",
+    "fil": "Im Yeonji",
+    "ko": "임연지",
+    "zh-Hans": "Im Yeonji"
   }
 }
