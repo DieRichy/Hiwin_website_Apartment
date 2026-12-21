@@ -96,7 +96,7 @@ def structured_data(locale, path, page):
                      'telephone': '+81-80-7667-9251', 'areaServed': ['US', 'AU', 'PH', 'IN', 'AE', 'TH']},
                     {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Chen Xian', 'email': 'chen.xian@hiwin-japan.co.jp',
                      'telephone': '+81-90-6996-6407', 'areaServed': ['VN', 'ID']},
-                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Im Yeonji', 'email': 'yeonji.imu@hiwin-japan.co.jp',
+                    {'@type': 'ContactPoint', 'contactType': 'sales', 'name': 'Lim Yeonji', 'email': 'yeonji.imu@hiwin-japan.co.jp',
                      'areaServed': ['KR']},
                     {'@type': 'ContactPoint', 'contactType': 'sales', 'email': 'sales@hiwin-japan.co.jp'},
                 ],
