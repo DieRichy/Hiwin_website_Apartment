@@ -79,7 +79,7 @@ if (strip) {
 }
 // Contact page: one tab per group of markets, each showing that market's contact person and their QR codes.
 // The tab for the visitor's country opens first, else the page language's market (Lu Cheng: Taiwan, Japan, Malaysia, China; Zhang Yuhe:
-// English, Thailand, the Philippines; Chen Xian: Vietnam, Indonesia; Im Yeonji: Korea). Without JavaScript all three groups show one after another.
+// English, Thailand, the Philippines; Chen Xian: Vietnam, Indonesia; Lim Yeonji: Korea). Without JavaScript all three groups show one after another.
 const chatGroups = document.querySelector('.cp-groups');
 if (chatGroups) {
   const tabs = [...chatGroups.querySelectorAll('[role=tab]')];
