@@ -1,0 +1,26 @@
+{
+  "_note": "Marks enquiries that come from this website. WhatsApp links open with whatsapp_message typed in; email links open with email_subject. The QR codes hold short links (/wa/<person>/<route>) that redirect to WhatsApp with the same message (build.py writes the redirects, tools/qr.py the QR codes).",
+  "whatsapp_numbers": {"lu-cheng": "817065000342", "zhang-yuhe": "818076679251", "chen-xian": "819069966407"},
+  "whatsapp_message": {
+    "en": "Hello, I'm contacting you via the HIWIN Partners website (hiwin-partners.com).",
+    "ja": "こんにちは。HIWIN Partners のウェブサイト（hiwin-partners.com）を見てご連絡しました。",
+    "zh-Hant": "您好，我是透過 HIWIN Partners 網站（hiwin-partners.com）聯絡您的。",
+    "zh-Hans": "您好，我是通过 HIWIN Partners 网站（hiwin-partners.com）联系您的。",
+    "ko": "안녕하세요. HIWIN Partners 웹사이트(hiwin-partners.com)를 보고 연락드립니다.",
+    "th": "สวัสดีครับ/ค่ะ ติดต่อมาจากเว็บไซต์ HIWIN Partners (hiwin-partners.com)",
+    "ms": "Helo, saya menghubungi anda melalui laman web HIWIN Partners (hiwin-partners.com).",
+    "id": "Halo, saya menghubungi Anda melalui situs web HIWIN Partners (hiwin-partners.com).",
+    "fil": "Hello, nakita ko kayo sa website ng HIWIN Partners (hiwin-partners.com)."
+  },
+  "email_subject": {
+    "en": "[hiwin-partners.com] Partnership enquiry",
+    "ja": "[hiwin-partners.com] お取引のお問い合わせ",
+    "zh-Hant": "[hiwin-partners.com] 合作洽詢",
+    "zh-Hans": "[hiwin-partners.com] 合作咨询",
+    "ko": "[hiwin-partners.com] 제휴 문의",
+    "th": "[hiwin-partners.com] สอบถามความร่วมมือ",
+    "ms": "[hiwin-partners.com] Pertanyaan kerjasama",
+    "id": "[hiwin-partners.com] Pertanyaan kemitraan",
+    "fil": "[hiwin-partners.com] Tanong tungkol sa partnership"
+  }
+}

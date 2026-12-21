@@ -20,13 +20,10 @@ codes = {
     'line-7056698688': ('https://line.me/ti/p/5MqWu953ES', 'line'),
     # Contacts by market (mail tool contact settings / HIWIN 住一知识库, 2026-12-17).
     # 陸呈 Lu Cheng: Taiwan, Japan, Singapore, Malaysia
-    'whatsapp-lu-cheng': ('https://wa.me/qr/6EBTG4DCIEN6F1?s=p', 'whatsapp'),
     'line-lu-cheng': ('https://line.me/ti/p/qPvjzkm6TQ', 'line'),
     # 張彧赫 Zhang Yuhe: USA, Australia, Philippines, India, UAE, Thailand
-    'whatsapp-zhang-yuhe': ('https://wa.me/qr/NLKAQEEYUTJOD1?s=p', 'whatsapp'),
     'line-zhang-yuhe': ('https://line.me/ti/p/f-fkTN8vQj', 'line'),
     # 陳先 Chen Xian: Vietnam, Indonesia (Korea moved to Im Yeonji 2026-12-18) (LINE: his preferred account)
-    'whatsapp-chen-xian': ('https://wa.me/qr/3IWCGPCBQW47M1?s=p', 'whatsapp'),
     'line-chen-xian': ('https://line.me/ti/p/DyTMNHfXjK', 'line'),
     # 임연지 Im Yeonji: Korea (from 2026-12-18; LINE and KakaoTalk from her QR codes in HIWIN 住一知识库)
     'line-im-yeonji': ('https://line.me/ti/p/vAUx_hF-zj', 'line'),
@@ -37,6 +34,13 @@ codes = {
     # WeChat "AM2課 陳 先"
     'wechat-chen-xian': ('https://u.wechat.com/kONreVwcoC63zArDsIKdHNo?s=2', 'wechat'),
 }
+# Contacts' WhatsApp: one code per page language. Each holds a short link that redirects to WhatsApp with the
+# "contacting you via hiwin-partners.com" message in that language (pages/contact-source.json, _redirects in build.py).
+import json
+source = json.loads((root / 'pages' / 'contact-source.json').read_text())
+for person in source['whatsapp_numbers']:
+    for route in ('en', 'jp', 'tw', 'cn', 'my', 'th', 'id', 'ph', 'ko'):
+        codes[f'whatsapp-{person}-{route}'] = (f'https://hiwin-partners.com/wa/{person}/{route}', 'whatsapp')
 ink = '#25231f'
 quiet = 3  # modules of white margin, so the code scans on any background
 for name, (url, icon) in codes.items():

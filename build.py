@@ -54,6 +54,18 @@ def alternates(slug=''):
 origin = (os.environ.get('SITE_URL') or os.environ.get('CF_PAGES_URL') or '').rstrip('/')
 if not origin.startswith('https://'):
     raise ValueError('Set SITE_URL to the https:// website origin before building.')
+# Enquiry source (pages/contact-source.json): WhatsApp links open with a message saying the agency came from this
+# website, email links open with a tagged subject, in the page's language. WhatsApp QR codes hold short links
+# (/wa/<person>/<route>, see _redirects below) so Thai or Korean text doesn't make the codes too dense to scan.
+from urllib.parse import quote
+contact_source = json.loads((root / 'pages' / 'contact-source.json').read_text())
+def tag_source(page, locale):
+    message = quote(contact_source['whatsapp_message'][locale])
+    subject = quote(contact_source['email_subject'][locale])
+    page = re.sub(r'href="https://wa\.me/(\d+)"', lambda m: 'href="https://wa.me/'+m.group(1)+'?text='+message+'"', page)
+    page = re.sub(r'href="mailto:([^"?]+@hiwin-japan\.co\.jp)"', lambda m: 'href="mailto:'+m.group(1)+'?subject='+subject+'"', page)
+    people_slugs = '|'.join(contact_source['whatsapp_numbers'])
+    return re.sub(r'src="/assets/qr/whatsapp-('+people_slugs+r')\.svg"', lambda m: 'src="/assets/qr/whatsapp-'+m.group(1)+'-'+routes[locale]+'.svg"', page)
 og_locales = {'en': 'en_US', 'ja': 'ja_JP', 'zh-Hant': 'zh_TW', 'zh-Hans': 'zh_CN', 'ms': 'ms_MY', 'th': 'th_TH', 'id': 'id_ID', 'fil': 'fil_PH', 'ko': 'ko_KR'}
 # Brand names people search for: parent company HIWIN, hotel brand Apartment Hotel 11, Chinese brand name 住一.
 brand_names = ['住一', 'Apartment Hotel 11 (Eleven)', 'アパートメントホテル11']
@@ -151,6 +163,7 @@ for locale in labels:
             seo += '<meta property="og:locale:alternate" content="'+og_locales[code]+'">'
     seo += '<script type="application/ld+json">'+structured_data(locale, path, page)+'</script>'
     page = page.replace('</head>', seo+'\n</head>')
+    page = tag_source(page, locale)
     target = output / routes[locale]
     target.mkdir(exist_ok=True)
     (target / 'index.html').write_text(page)
@@ -188,6 +201,7 @@ for slug in inner_pages:
                 seo += '<meta property="og:locale:alternate" content="'+og_locales[code]+'">'
         seo += '<script type="application/ld+json">'+structured_data(locale, path, page)+'</script>'
         page = page.replace('</head>', seo+'\n</head>')
+        page = tag_source(page, locale)
         target = output / route / slug
         target.mkdir(parents=True, exist_ok=True)
         (target / 'index.html').write_text(page)
@@ -201,6 +215,12 @@ for locale, route in routes.items():
     if locale != route:
         for old_path in ('/'+locale, '/'+locale+'/', '/'+locale+'/index.html'):
             redirects.append(f'{old_path} /{route}/ 301')
+# WhatsApp QR codes: /wa/<person>/<route> opens WhatsApp with the page language's source message.
+for person, number in contact_source['whatsapp_numbers'].items():
+    for locale, route in routes.items():
+        target_url = 'https://wa.me/'+number+'?text='+quote(contact_source['whatsapp_message'][locale])
+        redirects.append(f'/wa/{person}/{route} {target_url} 302')
+        redirects.append(f'/wa/{person}/{route}/ {target_url} 302')
 (output / '_redirects').write_text('\n'.join(redirects)+'\n')
 # Publish only canonical language URLs; the root redirects to /en/.
 namespace = 'http://www.sitemaps.org/schemas/sitemap/0.9'
